@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="htmlRoot">
+
+<head>
+    <link rel="icon" type="image/png" href="logo.jpeg.jpeg">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyTogether</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        .user-info {
+            display: none;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .user-info img {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 2px solid #3b82f6;
+        }
+
+        .user-info span {
+            color: white;
+            font-size: 15px;
+        }
+
+        .logout-btn {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 14px;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .logout-btn:hover {
+            background: white;
+            color: #03112b;
+        }
+
+        /* زر اللغة */
+
+        .lang-btn {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 9999;
+            box-shadow: 0 5px 20px rgba(37,99,235,0.4);
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .lang-btn:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- زر تغيير اللغة -->
+    <button class="lang-btn" onclick="toggleLang()" id="langBtn">
+        <i class="fa-solid fa-globe"></i>
+        English
+    </button>
+
+    <nav class="navbar-custom">
+        <div class="container navbar-container">
+
+            <div class="nav-right">
+                <button class="login-btn" id="loginBtn" onclick="loginWithGoogle()">
+                    <i class="fa-regular fa-user"></i>
+                    <span data-ar="تسجيل الدخول" data-en="Sign In">تسجيل الدخول</span>
+                </button>
+
+                <div class="user-info" id="userInfo">
+                    <img id="userPhoto" src="" alt="صورة المستخدم">
+                    <span id="userName"></span>
+                    <button class="logout-btn" onclick="logout()">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span data-ar="خروج" data-en="Logout">خروج</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="nav-center">
+                <a href="index.html" class="active-link" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+                <!-- التعديل هنا: إضافة رابط المكتبة -->
+                
+                
+                <a href="../about.html">عن المنصة</a>
+                <a href="../features.html">المميزات</a>
+                <a href="../team.html">من نحن</a>
+                
+                 <a href="../homework.html">الواجبات</a>
+                <a href="../digital-library.html">المكتبة الرقمية</a>
+             <a href="../contact.html">تواصل معنا</a>
+            </div>
+
+            <div class="nav-left">
+                <a href="#" class="logo">
+                    <i class="fa-solid fa-book-open"></i>
+                    Study<span>Together</span>
+                </a>
+            </div>
+
+        </div>
+    </nav>
+
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+
+                <div class="col-lg-6 text-side">
+                    <h1 data-ar="منصة الدراسة الجماعية الذكية" data-en="The Smart Group Study Platform">
+                        منصة الدراسة الجماعية الذكية
+                    </h1>
+
+                    <div class="hero-buttons">
+                        <button class="create-btn" onclick="createMeeting()">
+                            <i class="fa-solid fa-plus"></i>
+                            <span data-ar="إنشاء مجتمع جديد" data-en="Create Meeting">إنشاء ميتنج جديد</span>
+                        </button>
+                    </div>
+
+                    <div class="join-box">
+                        <input
+                            class="join-input"
+                            id="joinCode"
+                            type="text"
+                            data-ar-placeholder="أدخل رمز أو رابط الميتنج"
+                            data-en-placeholder="Enter meeting code or link"
+                            placeholder="أدخل رمز أو رابط الميتنج"
+                        >
+                        <button class="join-btn-new" onclick="joinMeeting()">
+                            <i class="fa-solid fa-right-to-bracket"></i>
+                            <span data-ar="انضمام" data-en="Join">انضمام</span>
+                        </button>
+                    </div>
+
+                    <span class="hero-note">
+                        <span data-ar="سهل الاستخدام • مجاني • مصمم للطلاب" data-en="Easy to Use • Free • Designed for Students">
+                            سهل الاستخدام • مجاني • مصمم للطلاب
+                        </span>
+                    </span>
+                </div>
+
+                <div class="col-lg-6 image-side">
+                    <img src="hero.png.jpeg" class="hero-image" alt="hero">
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="features-section">
+        <div class="container">
+
+            <h2>
+                <span data-ar="لماذا" data-en="Why">لماذا</span>
+                <span>StudyTogether</span> ؟
+            </h2>
+
+            <div class="row g-4 mt-4 justify-content-center">
+
+                <div class="col-md-4 col-lg-2">
+                    <div class="feature-card">
+                        <div class="icon pink">
+                            <i class="fa-regular fa-comments"></i>
+                        </div>
+                        <h5 data-ar="شات مباشر" data-en="Live Chat">شات مباشر</h5>
+                        <p data-ar="تواصل مع جميع أعضاء الجلسة بسهولة" data-en="Communicate with all session members easily">
+                            تواصل مع جميع أعضاء الجلسة بسهولة
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4 col-lg-2">
+                    <div class="feature-card">
+                        <div class="icon blue">
+                            <i class="fa-regular fa-note-sticky"></i>
+                        </div>
+                        <h5 data-ar="تسجيل الملاحظات" data-en="Notes">تسجيل الملاحظات</h5>
+                        <p data-ar="اكتب ملاحظاتك أثناء الدراسة" data-en="Write your notes while studying">
+                            اكتب ملاحظاتك أثناء الدراسة
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4 col-lg-2">
+                    <div class="feature-card">
+                        <div class="icon orange">
+                            <i class="fa-solid fa-hand"></i>
+                        </div>
+                        <h5 data-ar="رفع اليد" data-en="Raise Hand">رفع اليد</h5>
+                        <p data-ar="اطلب الكلمة بسهولة أثناء الجلسة" data-en="Request to speak easily during the session">
+                            اطلب الكلمة بسهولة أثناء الجلسة
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4 col-lg-2">
+                    <div class="feature-card">
+                        <div class="icon purple">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <h5 data-ar="دراسة جماعية" data-en="Group Study">دراسة جماعية</h5>
+                        <p data-ar="ادرس مع أصدقائك في جلسة واحدة" data-en="Study with friends in one session">
+                            ادرس مع أصدقائك في جلسة واحدة
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-links">
+                <a href="#" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+                <!-- التعديل هنا: إضافة رابط المكتبة في الفوتر -->
+                
+                
+              
+                <a href="../about.html">عن المنصة</a>
+                <a href="../features.html">المميزات</a>
+                <a href="../team.html">من نحن</a>  
+                 <a href="../homework.html">الواجبات</a>
+                <a href="../digital-library.html">المكتبة الرقمية</a>
+             <a href="../contact.html">تواصل معنا</a>
+            </div>
+            <p data-ar="جميع الحقوق محفوظة © 2026 StudyTogether" data-en="All Rights Reserved © 2026 StudyTogether">
+                جميع الحقوق محفوظة © 2026 StudyTogether
+            </p>
+        </div>
+    </footer>
+
+    <script>
+
+        // تغيير اللغة
+        let currentLang = localStorage.getItem('st-lang') || 'ar';
+
+        function applyLang(lang) {
+            const html = document.getElementById('htmlRoot');
+            const btn = document.getElementById('langBtn');
+
+            if (lang === 'en') {
+                html.setAttribute('lang', 'en');
+                html.setAttribute('dir', 'ltr');
+                btn.innerHTML = '<i class="fa-solid fa-globe"></i> العربية';
+            } else {
+                html.setAttribute('lang', 'ar');
+                html.setAttribute('dir', 'rtl');
+                btn.innerHTML = '<i class="fa-solid fa-globe"></i> English';
+            }
+
+            // تغيير كل العناصر
+            document.querySelectorAll('[data-ar][data-en]').forEach(el => {
+                el.textContent = lang === 'en' ? el.getAttribute('data-en') : el.getAttribute('data-ar');
+            });
+
+            // تغيير placeholder
+            document.querySelectorAll('[data-ar-placeholder]').forEach(el => {
+                el.placeholder = lang === 'en' ? el.getAttribute('data-en-placeholder') : el.getAttribute('data-ar-placeholder');
+            });
+
+            localStorage.setItem('st-lang', lang);
+            currentLang = lang;
+        }
+
+        function toggleLang() {
+            applyLang(currentLang === 'ar' ? 'en' : 'ar');
+        }
+
+        // تطبيق اللغة عند فتح الصفحة
+        applyLang(currentLang);
+
+        // Meeting
+        function createMeeting() {
+            const roomId = Math.random().toString(36).substring(2, 10);
+            window.location.href = 'room.html?room=' + roomId;
+        }
+
+        function joinMeeting() {
+            const code = document.getElementById('joinCode').value.trim();
+            if (!code) {
+                alert(currentLang === 'ar' ? 'الرجاء إدخال رمز أو رابط الميتنج' : 'Please enter a meeting code or link');
+                return;
+            }
+            let roomId = code;
+            if (code.includes('room=')) {
+                roomId = code.split('room=')[1];
+            }
+            window.location.href = 'room.html?room=' + roomId;
+        }
+
+    </script>
+
+    <style>
+        .join-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .join-input {
+            background: white;
+            border: none;
+            padding: 15px 22px;
+            border-radius: 16px;
+            font-size: 16px;
+            width: 260px;
+            outline: none;
+            color: #03112b;
+        }
+
+        .join-input::placeholder {
+            color: #aaa;
+        }
+
+        .join-btn-new {
+            background: white;
+            color: #03112b;
+            border: none;
+            padding: 15px 28px;
+            border-radius: 16px;
+            font-size: 16px;
+            font-weight: bold;
+            transition: 0.3s;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .join-btn-new:hover {
+            background: #e5e7eb;
+        }
+    </style>
+
+    <!-- Firebase -->
+    <script type="module" src="firebase-config.js"></script>
+
+</body>
+</html>

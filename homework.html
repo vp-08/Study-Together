@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الواجبات - StudyTogether</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0b1120;
+            min-height: 100vh;
+            color: #fff;
+        }
+
+        /* ===== Navbar ===== */
+        .navbar-custom {
+            background: rgba(11, 17, 32, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-center {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-center a {
+            color: #94a3b8;
+            text-decoration: none;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+
+        .nav-center a:hover,
+        .nav-center a.active-link {
+            color: #60a5fa;
+        }
+
+        .logo {
+            color: #fff;
+            text-decoration: none;
+            font-size: 22px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span { color: #60a5fa; }
+
+        /* ===== المحتوى ===== */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .page-header {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .page-header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .page-header p {
+            color: #94a3b8;
+        }
+
+        /* ===== شاشة الاختيار ===== */
+        .role-modal {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(11, 17, 32, 0.95);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .role-box {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            border: 1px solid rgba(96, 165, 250, 0.3);
+            border-radius: 24px;
+            padding: 50px 40px;
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+        }
+
+        .role-box h2 {
+            font-size: 1.8em;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .role-box > p {
+            color: #94a3b8;
+            margin-bottom: 35px;
+        }
+
+        .role-options {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .role-btn {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 30px 25px;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s;
+            min-width: 180px;
+        }
+
+        .role-btn:hover {
+            transform: translateY(-5px);
+            border-color: #60a5fa;
+            background: rgba(96, 165, 250, 0.1);
+        }
+
+        .role-btn .icon {
+            font-size: 3em;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .role-btn h3 {
+            margin-bottom: 8px;
+            font-size: 1.3em;
+        }
+
+        .role-btn p {
+            font-size: 0.85em;
+            color: #94a3b8;
+        }
+
+        /* ===== نموذج التحقق ===== */
+        .verify-box {
+            display: none;
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .verify-box p {
+            color: #94a3b8;
+            margin-bottom: 15px;
+        }
+
+        .verify-box input {
+            width: 100%;
+            padding: 15px;
+            margin: 15px 0;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 12px;
+            background: rgba(255,255,255,0.05);
+            color: #fff;
+            font-size: 1.1em;
+            text-align: center;
+            letter-spacing: 3px;
+        }
+
+        .verify-box input:focus {
+            outline: none;
+            border-color: #60a5fa;
+        }
+
+        .verify-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+
+        .verify-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 20px rgba(59, 130, 246, 0.4);
+        }
+
+        .hint-text {
+            color: #64748b;
+            font-size: 0.85em;
+            margin: 10px 0;
+        }
+
+        .error-msg {
+            color: #ef4444;
+            margin-top: 10px;
+            display: none;
+        }
+
+        /* ===== المحتوى الرئيسي ===== */
+        .main-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== نموذج الواجب ===== */
+        .quiz-form {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            color: #94a3b8;
+            font-size: 1.1em;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 12px;
+            background: rgba(255,255,255,0.05);
+            color: #fff;
+            font-size: 1em;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #60a5fa;
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        /* ===== الأسئلة ===== */
+        .question-box {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .question-header h3 {
+            color: #60a5fa;
+        }
+
+        .remove-btn {
+            background: rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .remove-btn:hover {
+            background: #ef4444;
+            color: #fff;
+        }
+
+        .option-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+            align-items: center;
+        }
+
+        .option-row input[type="text"] {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 10px;
+            background: rgba(255,255,255,0.05);
+            color: #fff;
+        }
+
+        .option-row input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            accent-color: #10b981;
+        }
+
+        .option-row label {
+            color: #94a3b8;
+            font-size: 0.9em;
+            min-width: 60px;
+        }
+
+        /* ===== أزرار ===== */
+        .btn-primary {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 20px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-secondary {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255,255,255,0.05);
+            color: #94a3b8;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 12px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            border-color: #60a5fa;
+            color: #60a5fa;
+        }
+
+        /* ===== الرابط ===== */
+        .link-box {
+            display: none;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .link-box.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .link-box h3 {
+            color: #10b981;
+            margin-bottom: 15px;
+        }
+
+        .link-display {
+            background: rgba(0,0,0,0.3);
+            padding: 15px;
+            border-radius: 10px;
+            font-family: monospace;
+            color: #60a5fa;
+            word-break: break-all;
+            margin-bottom: 15px;
+            user-select: all;
+        }
+
+        .copy-btn {
+            padding: 10px 25px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* ===== قائمة الواجبات ===== */
+        .quizzes-list {
+            margin-top: 30px;
+        }
+
+        .quizzes-list h2 {
+            color: #60a5fa;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .quiz-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .quiz-card h3 {
+            color: #fff;
+            margin-bottom: 5px;
+        }
+
+        .quiz-card p {
+            color: #94a3b8;
+            font-size: 0.9em;
+        }
+
+        .quiz-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .quiz-btn {
+            padding: 8px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-weight: bold;
+        }
+
+        .share-btn {
+            background: rgba(96, 165, 250, 0.1);
+            color: #60a5fa;
+            border: 1px solid rgba(96, 165, 250, 0.3);
+        }
+
+        .share-btn:hover {
+            background: #60a5fa;
+            color: #0b1120;
+        }
+
+        .delete-btn {
+            background: rgba(239, 68, 68, 0.1);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .delete-btn:hover {
+            background: #ef4444;
+            color: #fff;
+        }
+
+        /* ===== حل الواجب ===== */
+        .take-quiz-section {
+            display: none;
+        }
+
+        .take-quiz-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .quiz-info {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .quiz-info h2 {
+            color: #60a5fa;
+            margin-bottom: 10px;
+        }
+
+        .quiz-info p {
+            color: #94a3b8;
+        }
+
+        .question-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+        }
+
+        .question-number {
+            color: #60a5fa;
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+
+        .question-text {
+            font-size: 1.2em;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background: rgba(255,255,255,0.05);
+            border: 2px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .option-item:hover {
+            border-color: #60a5fa;
+            background: rgba(96, 165, 250, 0.1);
+        }
+
+        .option-item.selected {
+            border-color: #60a5fa;
+            background: rgba(96, 165, 250, 0.2);
+        }
+
+        .option-item input[type="radio"] {
+            width: 22px;
+            height: 22px;
+            accent-color: #60a5fa;
+        }
+
+        .option-item label {
+            flex: 1;
+            cursor: pointer;
+            font-size: 1.1em;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.2em;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            margin-top: 30px;
+        }
+
+        .submit-btn:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.4);
+        }
+
+        /* ===== النتائج ===== */
+        .results-box {
+            display: none;
+            background: rgba(255,255,255,0.03);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .results-box.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 2.5em;
+            font-weight: bold;
+            border: 5px solid;
+        }
+
+        .score-circle.pass {
+            background: rgba(16, 185, 129, 0.1);
+            border-color: #10b981;
+            color: #10b981;
+        }
+
+        .score-circle.fail {
+            background: rgba(239, 68, 68, 0.1);
+            border-color: #ef4444;
+            color: #ef4444;
+        }
+
+        .result-message {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .result-details {
+            color: #94a3b8;
+            margin-bottom: 25px;
+        }
+
+        .back-btn {
+            padding: 12px 30px;
+            background: rgba(96, 165, 250, 0.1);
+            color: #60a5fa;
+            border: 1px solid rgba(96, 165, 250, 0.3);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            background: #60a5fa;
+            color: #0b1120;
+        }
+
+        /* ===== رسائل ===== */
+        .toast {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 15px 30px;
+            border-radius: 12px;
+            color: white;
+            font-weight: bold;
+            z-index: 3000;
+            animation: slideDown 0.3s ease;
+        }
+
+        .toast.success { background: linear-gradient(135deg, #10b981, #059669); }
+        .toast.error { background: linear-gradient(135deg, #ef4444, #dc2626); }
+
+        @keyframes slideDown {
+            from { transform: translateX(-50%) translateY(-100%); opacity: 0; }
+            to { transform: translateX(-50%) translateY(0); opacity: 1; }
+        }
+
+        /* ===== Footer ===== */
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            color: #64748b;
+        }
+
+        @media (max-width: 768px) {
+            .page-header h1 { font-size: 1.8em; }
+            .role-options { flex-direction: column; }
+            .role-btn { width: 100%; }
+            .quiz-card { flex-direction: column; text-align: center; }
+            .quiz-actions { width: 100%; justify-content: center; }
+            .option-row { flex-wrap: wrap; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar-custom">
+        <div class="navbar-container">
+            <div class="nav-center">
+                <a href="../index.html">الرئيسية</a>
+                <a href="../about.html">عن المنصة</a>
+                <a href="../features.html">المميزات</a>
+                <a href="../team.html">من نحن</a>
+                <a href="../contact.html">تواصل معنا</a>
+                <a href="../digital-library.html">المكتبة الرقمية</a>
+                <a href="homework.html" class="active-link">الواجبات</a>
+            </div>
+            <div class="nav-left">
+                <a href="../index.html" class="logo">
+                    <i class="fa-solid fa-book-open"></i>
+                    Study<span>Together</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== شاشة الاختيار ===== -->
+    <div id="roleModal" class="role-modal">
+        <div class="role-box">
+            <h2>📝 أهلاً بك في الواجبات</h2>
+            <p>اختر دورك للمتابعة</p>
+            
+            <div class="role-options">
+                <button class="role-btn" onclick="selectRole('student')">
+                    <span class="icon">🎓</span>
+                    <h3>طالب</h3>
+                    <p>حل واجب موجود</p>
+                </button>
+                
+                <button class="role-btn" onclick="showTeacherVerify()">
+                    <span class="icon">👨‍🏫</span>
+                    <h3>معلم</h3>
+                    <p>إنشاء واجب جديد</p>
+                </button>
+            </div>
+
+            <!-- نموذج التحقق للمعلم -->
+            <div id="verifyBox" class="verify-box">
+                <p>🔐 أدخل رمز التحقق الخاص بالمعلمين</p>
+                <input type="password" id="teacherCode" placeholder="••••••••" maxlength="15">
+                <p class="hint-text">تلميح: نفس رمز المكتبة الرقمية</p>
+                <button class="verify-btn" onclick="verifyTeacher()">تحقق ودخول</button>
+                <p id="errorMsg" class="error-msg">❌ الرمز غير صحيح!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== المحتوى الرئيسي ===== -->
+    <div id="mainContent" class="main-content">
+        <div class="container">
+            
+            <div class="page-header">
+                <h1>📝 الواجبات</h1>
+                <p id="roleText">منصة الواجبات التفاعلية</p>
+            </div>
+
+            <!-- ===== قسم المعلم ===== -->
+            <div id="teacherSection" style="display: none;">
+                
+                <!-- إنشاء واجب -->
+                <div class="quiz-form">
+                    <div class="form-group">
+                        <label>📌 عنوان الواجب</label>
+                        <input type="text" id="quizTitle" placeholder="مثال: اختبار الرياضيات - الفصل الأول">
+                    </div>
+
+                    <div class="form-group">
+                        <label>📝 وصف (اختياري)</label>
+                        <textarea id="quizDesc" placeholder="اكتب وصفاً أو تعليمات للطلاب..."></textarea>
+                    </div>
+                </div>
+
+                <div id="questionsContainer"></div>
+
+                <button class="btn-secondary" onclick="addQuestion()">
+                    <i class="fa-solid fa-plus"></i> إضافة سؤال
+                </button>
+
+                <button class="btn-primary" onclick="createQuiz()" style="margin-top: 20px;">
+                    <i class="fa-solid fa-share-nodes"></i> إنشاء الواجب ومشاركته
+                </button>
+
+                <!-- صندوق الرابط -->
+                <div id="linkBox" class="link-box">
+                    <h3><i class="fa-solid fa-check-circle"></i> تم إنشاء الواجب بنجاح!</h3>
+                    <p>شارك هذا الرابط مع طلابك:</p>
+                    <div class="link-display" id="quizLink"></div>
+                    <button class="copy-btn" onclick="copyLink()">
+                        <i class="fa-solid fa-copy"></i> نسخ الرابط
+                    </button>
+                </div>
+
+                <!-- قائمة الواجبات -->
+                <div class="quizzes-list" id="quizzesList">
+                    <h2><i class="fa-solid fa-list"></i> واجباتك المنشأة</h2>
+                    <div id="quizzesContainer"></div>
+                </div>
+            </div>
+
+            <!-- ===== قسم الطالب ===== -->
+            <div id="studentSection" style="display: none;">
+                
+                <!-- قائمة الواجبات المتاحة -->
+                <div class="quizzes-list" id="availableQuizzes">
+                    <h2><i class="fa-solid fa-list-check"></i> الواجبات المتاحة</h2>
+                    <div id="availableContainer"></div>
+                </div>
+
+                <!-- حل الواجب -->
+                <div id="takeQuizSection" class="take-quiz-section">
+                    <div class="quiz-info">
+                        <h2 id="takeQuizTitle">جاري التحميل...</h2>
+                        <p id="takeQuizDesc"></p>
+                    </div>
+
+                    <div id="takeQuestionsContainer"></div>
+
+                    <button class="submit-btn" onclick="submitQuiz()">
+                        <i class="fa-solid fa-paper-plane"></i> إرسال الإجابات
+                    </button>
+                </div>
+
+                <!-- النتائج -->
+                <div id="resultsBox" class="results-box">
+                    <div class="score-circle" id="scoreCircle">
+                        <span id="scoreText">0/0</span>
+                    </div>
+                    <h2 class="result-message" id="resultMessage"></h2>
+                    <p class="result-details" id="resultDetails"></p>
+                    <button class="back-btn" onclick="backToQuizzes()">
+                        <i class="fa-solid fa-arrow-right"></i> العودة للواجبات
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>جميع الحقوق محفوظة © 2026 StudyTogether</p>
+    </div>
+
+    <script>
+        // ===== الإعدادات =====
+        const TEACHER_CODE = 'AKRAMA2025'; // نفس رمز المكتبة الرقمية
+        const DB_NAME = 'StudyTogetherHomework';
+        const STORE_NAME = 'quizzes';
+        
+        let db = null;
+        let currentRole = null;
+        let questionCount = 0;
+        let currentQuiz = null;
+        let userAnswers = {};
+        let allQuizzes = [];
+
+        // ===== فتح قاعدة البيانات =====
+        function openDB() {
+            return new Promise((resolve, reject) => {
+                const request = indexedDB.open(DB_NAME, 1);
+                request.onerror = () => reject(request.error);
+                request.onsuccess = () => {
+                    db = request.result;
+                    resolve(db);
+                };
+                request.onupgradeneeded = (e) => {
+                    const database = e.target.result;
+                    if (!database.objectStoreNames.contains(STORE_NAME)) {
+                        database.createObjectStore(STORE_NAME, { keyPath: 'id', autoIncrement: true });
+                    }
+                };
+            });
+        }
+
+        // ===== اختيار الطالب =====
+        function selectRole(role) {
+            currentRole = role;
+            document.getElementById('roleModal').style.display = 'none';
+            document.getElementById('mainContent').style.display = 'block';
+
+            if (role === 'student') {
+                document.getElementById('roleText').textContent = 'حل الواجبات المتاحة';
+                document.getElementById('teacherSection').style.display = 'none';
+                document.getElementById('studentSection').style.display = 'block';
+                loadStudentQuizzes();
+            }
+        }
+
+        // ===== إظهار نموذج التحقق =====
+        function showTeacherVerify() {
+            document.getElementById('verifyBox').style.display = 'block';
+            document.getElementById('teacherCode').focus();
+        }
+
+        // ===== التحقق من المعلم =====
+        function verifyTeacher() {
+            const code = document.getElementById('teacherCode').value.trim();
+            
+            if (code === TEACHER_CODE) {
+                currentRole = 'teacher';
+                document.getElementById('roleModal').style.display = 'none';
+                document.getElementById('mainContent').style.display = 'block';
+                document.getElementById('roleText').textContent = 'إنشاء واجبات جديدة وإدارتها';
+                document.getElementById('teacherSection').style.display = 'block';
+                document.getElementById('studentSection').style.display = 'none';
+                
+                addQuestion();
+                loadTeacherQuizzes();
+                
+                showToast('✅ مرحباً أيها المعلم! يمكنك إنشاء الواجبات', 'success');
+            } else {
+                document.getElementById('errorMsg').style.display = 'block';
+                document.getElementById('teacherCode').value = '';
+            }
+        }
+
+        // ===== إضافة سؤال =====
+        function addQuestion() {
+            questionCount++;
+            const container = document.getElementById('questionsContainer');
+            
+            const questionHTML = `
+                <div class="question-box" id="question-${questionCount}">
+                    <div class="question-header">
+                        <h3>سؤال ${questionCount}</h3>
+                        <button class="remove-btn" onclick="removeQuestion(${questionCount})">
+                            <i class="fa-solid fa-trash"></i> حذف
+                        </button>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" class="question-text" placeholder="اكتب السؤال هنا..." required>
+                    </div>
+                    
+                    <div class="option-row">
+                        <input type="radio" name="correct-${questionCount}" value="0" id="q${questionCount}-opt0" checked>
+                        <label for="q${questionCount}-opt0">صح</label>
+                        <input type="text" class="option-text" placeholder="الخيار أ" required>
+                    </div>
+                    
+                    <div class="option-row">
+                        <input type="radio" name="correct-${questionCount}" value="1" id="q${questionCount}-opt1">
+                        <label for="q${questionCount}-opt1">صح</label>
+                        <input type="text" class="option-text" placeholder="الخيار ب" required>
+                    </div>
+                    
+                    <div class="option-row">
+                        <input type="radio" name="correct-${questionCount}" value="2" id="q${questionCount}-opt2">
+                        <label for="q${questionCount}-opt2">صح</label>
+                        <input type="text" class="option-text" placeholder="الخيار ج" required>
+                    </div>
+                    
+                    <div class="option-row">
+                        <input type="radio" name="correct-${questionCount}" value="3" id="q${questionCount}-opt3">
+                        <label for="q${questionCount}-opt3">صح</label>
+                        <input type="text" class="option-text" placeholder="الخيار د" required>
+                    </div>
+                </div>
+            `;
+            
+            container.insertAdjacentHTML('beforeend', questionHTML);
+        }
+
+        // ===== حذف سؤال =====
+        function removeQuestion(id) {
+            const element = document.getElementById(`question-${id}`);
+            element.remove();
+        }
+
+        // ===== إنشاء الواجب =====
+        async function createQuiz() {
+            const title = document.getElementById('quizTitle').value.trim();
+            const desc = document.getElementById('quizDesc').value.trim();
+            
+            if (!title) {
+                showToast('❌ الرجاء إدخال عنوان الواجب!', 'error');
+                return;
+            }
+
+            const questions = [];
+            const questionBoxes = document.querySelectorAll('#questionsContainer .question-box');
+            
+            if (questionBoxes.length === 0) {
+                showToast('❌ أضف سؤالاً واحداً على الأقل!', 'error');
+                return;
+            }
+
+            questionBoxes.forEach((box) => {
+                const questionText = box.querySelector('.question-text').value.trim();
+                const options = [];
+                const optionInputs = box.querySelectorAll('.option-text');
+                const radioInputs = box.querySelectorAll('input[type="radio"]');
+                
+                let correctAnswer = 0;
+                optionInputs.forEach((input, i) => {
+                    options.push(input.value.trim());
+                    if (radioInputs[i].checked) {
+                        correctAnswer = i;
+                    }
+                });
+
+                questions.push({
+                    question: questionText,
+                    options: options,
+                    correct: correctAnswer
+                });
+            });
+
+            try {
+                if (!db) await openDB();
+                
+                const quizData = {
+                    title: title,
+                    description: desc,
+                    questions: questions,
+                    date: new Date().toISOString()
+                };
+
+                const tx = db.transaction([STORE_NAME], 'readwrite');
+                const store = tx.objectStore(STORE_NAME);
+                
+                const id = await new Promise((resolve, reject) => {
+                    const req = store.add(quizData);
+                    req.onsuccess = () => resolve(req.result);
+                    req.onerror = () => reject(req.error);
+                });
+
+                // إنشاء الرابط
+                const baseUrl = window.location.origin + window.location.pathname;
+                const quizUrl = `${baseUrl}?quiz=${id}`;
+                
+                document.getElementById('quizLink').textContent = quizUrl;
+                document.getElementById('linkBox').classList.add('active');
+                
+                showToast('✅ تم إنشاء الواجب بنجاح!', 'success');
+                
+                // إعادة تعيين النموذج
+                document.getElementById('quizTitle').value = '';
+                document.getElementById('quizDesc').value = '';
+                document.getElementById('questionsContainer').innerHTML = '';
+                questionCount = 0;
+                addQuestion();
+                
+                loadTeacherQuizzes();
+
+            } catch (err) {
+                console.error(err);
+                showToast('❌ حدث خطأ!', 'error');
+            }
+        }
+
+        // ===== نسخ الرابط =====
+        function copyLink() {
+            const link = document.getElementById('quizLink').textContent;
+            navigator.clipboard.writeText(link).then(() => {
+                showToast('✅ تم نسخ الرابط!', 'success');
+            });
+        }
+
+        // ===== تحميل واجبات المعلم =====
+        async function loadTeacherQuizzes() {
+            try {
+                if (!db) await openDB();
+                
+                const tx = db.transaction([STORE_NAME], 'readonly');
+                const store = tx.objectStore(STORE_NAME);
+                const quizzes = await new Promise((resolve, reject) => {
+                    const req = store.getAll();
+                    req.onsuccess = () => resolve(req.result);
+                    req.onerror = () => reject(req.error);
+                });
+
+                const container = document.getElementById('quizzesContainer');
+                
+                if (quizzes.length === 0) {
+                    container.innerHTML = '<p style="color: #64748b; text-align: center;">لا توجد واجبات منشأة</p>';
+                    return;
+                }
+
+                container.innerHTML = quizzes.map(q => `
+                    <div class="quiz-card">
+                        <div>
+                            <h3>${q.title}</h3>
+                            <p>${q.questions.length} سؤال | ${new Date(q.date).toLocaleDateString('ar-SA')}</p>
+                        </div>
+                        <div class="quiz-actions">
+                            <button class="quiz-btn share-btn" onclick="shareQuiz(${q.id})">
+                                <i class="fa-solid fa-share"></i> مشاركة
+                            </button>
+                            <button class="quiz-btn delete-btn" onclick="deleteQuiz(${q.id})">
+                                <i class="fa-solid fa-trash"></i> حذف
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        // ===== مشاركة واجب =====
+        async function shareQuiz(id) {
+            const baseUrl = window.location.origin + window.location.pathname;
+            const quizUrl = `${baseUrl}?quiz=${id}`;
+            
+            document.getElementById('quizLink').textContent = quizUrl;
+            document.getElementById('linkBox').classList.add('active');
+            window.scrollTo(0, document.getElementById('linkBox').offsetTop);
+        }
+
+        // ===== حذف واجب =====
+        async function deleteQuiz(id) {
+            if (!confirm('هل أنت متأكد من حذف هذا الواجب؟')) return;
+            
+            try {
+                if (!db) await openDB();
+                const tx = db.transaction([STORE_NAME], 'readwrite');
+                const store = tx.objectStore(STORE_NAME);
+                await new Promise((resolve, reject) => {
+                    const req = store.delete(id);
+                    req.onsuccess = () => resolve();
+                    req.onerror = () => reject(req.error);
+                });
+                
+                showToast('✅ تم الحذف!', 'success');
+                loadTeacherQuizzes();
+                
+            } catch (err) {
+                showToast('❌ خطأ في الحذف!', 'error');
+            }
+        }
+
+        // ===== تحميل واجبات الطالب =====
+        async function loadStudentQuizzes() {
+            try {
+                if (!db) await openDB();
+                
+                const tx = db.transaction([STORE_NAME], 'readonly');
+                const store = tx.objectStore(STORE_NAME);
+                const quizzes = await new Promise((resolve, reject) => {
+                    const req = store.getAll();
+                    req.onsuccess = () => resolve(req.result);
+                    req.onerror = () => reject(req.error);
+                });
+
+                allQuizzes = quizzes;
+                const container = document.getElementById('availableContainer');
+                
+                if (quizzes.length === 0) {
+                    container.innerHTML = '<p style="color: #64748b; text-align: center;">لا توجد واجبات متاحة حالياً</p>';
+                    return;
+                }
+
+                container.innerHTML = quizzes.map(q => `
+                    <div class="quiz-card">
+                        <div>
+                            <h3>${q.title}</h3>
+                            <p>${q.questions.length} سؤال | ${new Date(q.date).toLocaleDateString('ar-SA')}</p>
+                        </div>
+                        <div class="quiz-actions">
+                            <button class="quiz-btn share-btn" onclick="startQuiz(${q.id})">
+                                <i class="fa-solid fa-play"></i> بدء الحل
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        // ===== بدء حل الواجب =====
+        async function startQuiz(id) {
+            currentQuiz = allQuizzes.find(q => q.id === id);
+            
+            if (!currentQuiz) {
+                showToast('❌ الواجب غير موجود!', 'error');
+                return;
+            }
+
+            // إخفاء القائمة وإظهار الواجب
+            document.getElementById('availableQuizzes').style.display = 'none';
+            document.getElementById('takeQuizSection').classList.add('active');
+            
+            document.getElementById('takeQuizTitle').textContent = currentQuiz.title;
+            document.getElementById('takeQuizDesc').textContent = currentQuiz.description || 'لا يوجد وصف';
+
+            // عرض الأسئلة
+            const container = document.getElementById('takeQuestionsContainer');
+            container.innerHTML = '';
+            userAnswers = {};
+
+            currentQuiz.questions.forEach((q, index) => {
+                const questionHTML = `
+                    <div class="question-card">
+                        <div class="question-number">السؤال ${index + 1} من ${currentQuiz.questions.length}</div>
+                        <div class="question-text">${q.question}</div>
+                        <div class="options-list">
+                            ${q.options.map((opt, optIndex) => `
+                                <div class="option-item" onclick="selectOption(${index}, ${optIndex})">
+                                    <input type="radio" name="question-${index}" value="${optIndex}" id="q${index}-opt${optIndex}">
+                                    <label for="q${index}-opt${optIndex}">${opt}</label>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+                container.insertAdjacentHTML('beforeend', questionHTML);
+            });
+        }
+
+        // ===== اختيار إجابة =====
+        function selectOption(questionIndex, optionIndex) {
+            userAnswers[questionIndex] = optionIndex;
+            
+            const card = document.querySelectorAll('.question-card')[questionIndex];
+            card.querySelectorAll('.option-item').forEach((item, i) => {
+                if (i === optionIndex) {
+                    item.classList.add('selected');
+                    item.querySelector('input').checked = true;
+                } else {
+                    item.classList.remove('selected');
+                }
+            });
+        }
+
+        // ===== إرسال الإجابات =====
+        function submitQuiz() {
+            if (!currentQuiz) return;
+
+            const totalQuestions = currentQuiz.questions.length;
+            const answeredQuestions = Object.keys(userAnswers).length;
+
+            if (answeredQuestions < totalQuestions) {
+                showToast(`❌ أجب على جميع الأسئلة! (${answeredQuestions}/${totalQuestions})`, 'error');
+                return;
+            }
+
+            // التصحيح
+            let correctCount = 0;
+            currentQuiz.questions.forEach((q, index) => {
+                if (userAnswers[index] === q.correct) {
+                    correctCount++;
+                }
+            });
+
+            const percentage = Math.round((correctCount / totalQuestions) * 100);
+            
+            // عرض النتائج
+            const resultsBox = document.getElementById('resultsBox');
+            const scoreCircle = document.getElementById('scoreCircle');
+            const scoreText = document.getElementById('scoreText');
+            const resultMessage = document.getElementById('resultMessage');
+            const resultDetails = document.getElementById('resultDetails');
+
+            scoreText.textContent = `${correctCount}/${totalQuestions}`;
+            
+            if (percentage >= 60) {
+                scoreCircle.className = 'score-circle pass';
+                resultMessage.textContent = '🎉 ممتاز! أحسنت';
+                resultMessage.style.color = '#10b981';
+            } else {
+                scoreCircle.className = 'score-circle fail';
+                resultMessage.textContent = '💪 حاول مرة أخرى';
+                resultMessage.style.color = '#ef4444';
+            }
+
+            resultDetails.textContent = `نسبة النجاح: ${percentage}% | ${correctCount} إجابات صحيحة من ${totalQuestions}`;
+
+            resultsBox.classList.add('active');
+            
+            // إخفاء الواجب
+            document.getElementById('takeQuizSection').classList.remove('active');
+            document.getElementById('takeQuestionsContainer').innerHTML = '';
+        }
+
+        // ===== العودة للواجبات =====
+        function backToQuizzes() {
+            document.getElementById('resultsBox').classList.remove('active');
+            document.getElementById('availableQuizzes').style.display = 'block';
+            currentQuiz = null;
+            userAnswers = {};
+            loadStudentQuizzes();
+        }
+
+        // ===== التحقق من رابط واجب =====
+        async function checkQuizLink() {
+            const params = new URLSearchParams(window.location.search);
+            const quizId = params.get('quiz');
+            
+            if (!quizId) return;
+
+            // إخفاء شاشة الاختيار وعرض الواجب مباشرة
+            document.getElementById('roleModal').style.display = 'none';
+            document.getElementById('mainContent').style.display = 'block';
+            document.getElementById('teacherSection').style.display = 'none';
+            document.getElementById('studentSection').style.display = 'block';
+            document.getElementById('roleText').textContent = 'حل الواجب';
+            document.getElementById('availableQuizzes').style.display = 'none';
+
+            try {
+                if (!db) await openDB();
+                
+                const tx = db.transaction([STORE_NAME], 'readonly');
+                const store = tx.objectStore(STORE_NAME);
+                const quiz = await new Promise((resolve, reject) => {
+                    const req = store.get(parseInt(quizId));
+                    req.onsuccess = () => resolve(req.result);
+                    req.onerror = () => reject(req.error);
+                });
+
+                if (!quiz) {
+                    showToast('❌ الواجب غير موجود!', 'error');
+                    return;
+                }
+
+                allQuizzes = [quiz];
+                startQuiz(quiz.id);
+
+            } catch (err) {
+                console.error(err);
+                showToast('❌ خطأ في تحميل الواجب!', 'error');
+            }
+        }
+
+        // ===== رسائل =====
+        function showToast(msg, type) {
+            document.querySelectorAll('.toast').forEach(t => t.remove());
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.textContent = msg;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        // ===== تحميل الصفحة =====
+        document.addEventListener('DOMContentLoaded', async () => {
+            await openDB();
+            checkQuizLink();
+        });
+    </script>
+</body>
+</html>

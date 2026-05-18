@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" id="htmlRoot">
+
+<head>
+    <link rel="icon" type="image/png" href="logo.jpeg.jpeg">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-ar="تواصل معنا | StudyTogether" data-en="Contact Us | StudyTogether">تواصل معنا | StudyTogether</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+body { background: #f5f7fb; overflow-x: hidden; }
+
+/* Navbar */
+.navbar-custom { background: #03112b; padding: 15px 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.navbar-container { display: flex; align-items: center; justify-content: space-between; }
+.logo { color: white; text-decoration: none; font-size: 30px; font-weight: bold; display: flex; align-items: center; gap: 12px; }
+.logo span { color: #3b82f6; }
+.nav-center { display: flex; gap: 30px; }
+.nav-center a { color: white; text-decoration: none; transition: 0.3s; position: relative; font-size: 16px; }
+.nav-center a:hover { color: #3b82f6; }
+.active-link { color: #3b82f6 !important; }
+.active-link::after { content: ""; position: absolute; bottom: -8px; right: 0; width: 100%; height: 2px; background: #3b82f6; }
+
+/* تسجيل الدخول - (صورة | اسم | خروج) */
+.login-btn { background: transparent; border: 1px solid #3b82f6; color: white; padding: 8px 20px; border-radius: 50px; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+.user-info { display: none; align-items: center; }
+.user-card-wrapper { display: flex; align-items: center; gap: 15px; }
+.user-img-circle { width: 45px; height: 45px; border-radius: 50%; border: 2px solid #3b82f6; object-fit: cover; }
+.user-name-text { color: white; font-weight: bold; font-size: 16px; }
+.logout-pill { background: transparent; border: 2px solid white; color: white; padding: 6px 20px; border-radius: 50px; font-size: 14px; font-weight: bold; cursor: pointer; transition: 0.3s; display: flex; align-items: center; gap: 8px; text-decoration: none; }
+.logout-pill:hover { background: white; color: #03112b; }
+
+/* Hero Section */
+.hero { background: #03112b; padding: 120px 0 170px; text-align: center; position: relative; }
+.hero::after { content: ""; position: absolute; bottom: 0; left: 0; width: 100%; height: 120px; background: #f5f7fb; border-radius: 100% 100% 0 0; }
+.hero h1 { color: white; font-size: 65px; font-weight: bold; margin-bottom: 30px; }
+.hero p { color: #d1d5db; font-size: 22px; width: 70%; margin: auto; line-height: 2.2; }
+
+/* Contact Section */
+.contact-section { padding: 80px 0; }
+.contact-box { background: white; border-radius: 35px; padding: 60px; box-shadow: 0 10px 35px rgba(0,0,0,0.05); margin-bottom: 80px; }
+.contact-title { text-align: center; font-size: 42px; font-weight: bold; color: #03112b; margin-bottom: 50px; }
+.contact-title span { color: #2563eb; }
+
+.email-card { background: #f8fafc; border-radius: 25px; padding: 25px 15px; text-align: center; border: 1px solid #e5e7eb; transition: 0.3s; height: 100%; }
+.email-card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.05); border-color: #3b82f6; }
+.email-icon { width: 50px; height: 50px; background: #dbeafe; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: auto; margin-bottom: 15px; font-size: 20px; color: #2563eb; }
+.custom-input { border-radius: 15px !important; padding: 12px !important; border: 1px solid #e5e7eb !important; margin-bottom: 15px; }
+
+/* Developers Header */
+.dev-header { text-align: center; margin-bottom: 60px; }
+.dev-header h2 { font-size: 48px; font-weight: bold; color: #03112b; }
+.dev-header h2 span { color: #3b82f6; }
+
+/* Dev Cards */
+.dev-card { background: white; border-radius: 25px; padding: 35px 15px; text-align: center; transition: 0.4s; box-shadow: 0 5px 20px rgba(0,0,0,0.05); height: 100%; border: 1px solid #eee; }
+.dev-img { width: 110px; height: 110px; border-radius: 50%; object-fit: cover; border: 3px solid #3b82f6; margin-bottom: 15px; padding: 2px; }
+
+/* Footer */
+footer { background: white; padding: 35px 0; text-align: center; margin-top: 80px; border-top: 1px solid #eee; }
+.footer-links { display: flex; justify-content: center; gap: 30px; margin-bottom: 20px; flex-wrap: wrap; }
+.footer-links a { text-decoration: none; color: #03112b; font-weight: 500; transition: 0.3s; }
+.footer-links a:hover { color: #3b82f6; }
+
+@media(max-width:992px) { .hero h1 { font-size: 45px; } .navbar-container { flex-direction: column; gap: 15px; } }
+</style>
+</head>
+
+<body>
+
+<nav class="navbar-custom">
+    <div class="container navbar-container">
+        <div id="authSection">
+            <button class="login-btn" id="loginBtn" onclick="loginWithGoogle()">
+                <i class="fa-regular fa-user"></i>
+                <span data-ar="تسجيل الدخول" data-en="Sign In">تسجيل الدخول</span>
+            </button>
+            <div class="user-info" id="userInfo">
+                <div class="user-card-wrapper">
+                    <img id="userPhoto" class="user-img-circle" src="" alt="User">
+                    <span class="user-name-text" id="userName"></span>
+                    <button class="logout-pill" onclick="logout()">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span data-ar="خروج" data-en="Logout">خروج</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div class="nav-center">
+            <a href="index.html">الرئيسية</a>
+            <a href="about.html">عن المنصة</a>
+            <a href="features.html">المميزات</a>
+            <a href="team.html">من نحن</a>
+             <a href="../homework.html">الواجبات</a>
+         <a href="../digital-library.html">المكتبة الرقمية</a>
+           
+            <a href="contact.html" class="active-link">تواصل معنا</a>
+        </div>
+        <div>
+            <a href="index.html" class="logo"><i class="fa-solid fa-book-open"></i> Study<span>Together</span></a>
+        </div>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="container">
+        <h1>تواصل <span style="color:#3b82f6;">معنا</span></h1>
+        <p>نحن هنا من أجلكم دائماً — تواصلوا مع الفريق التقني أو الإداري لأي استفسار.</p>
+    </div>
+</section>
+
+<section class="contact-section">
+    <div class="container">
+        <div class="contact-box">
+            <h2 class="contact-title">قنوات <span>التواصل العامة</span></h2>
+            
+            <div class="row g-4">
+                <div class="col-lg-8">
+                    <div class="email-card text-start" style="padding: 40px; border: 2px solid #3b82f6; background: #fff;">
+                        <div class="d-flex align-items-center gap-3 mb-4">
+                            <div class="email-icon" style="margin: 0;"><i class="fa-solid fa-paper-plane"></i></div>
+                            <h3 style="margin: 0; color: #03112b; font-weight: bold;">أرسل لنا رسالة مباشرة</h3>
+                        </div>
+                        <form id="contact-form">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold">الاسم</label>
+                                    <input type="text" name="user_name" class="form-control custom-input" placeholder="ادخل اسمك" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold">البريد الإلكتروني</label>
+                                    <input type="email" name="user_email" class="form-control custom-input" placeholder="بريدك للتواصل" required>
+                                </div>
+                                <div class="col-12">
+                                    <label class="form-label fw-bold">الرسالة</label>
+                                    <textarea name="message" class="form-control custom-input" rows="5" placeholder="اكتب سؤالك أو تعليقك هنا..." required></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-primary w-100 py-3 fw-bold" style="background: #2563eb; border-radius: 15px; font-size: 18px;">
+                                        إرسال الرسالة الآن
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="d-flex flex-column gap-4 h-100">
+                        <div class="email-card">
+                            <div class="email-icon"><i class="fa-solid fa-envelope"></i></div>
+                            <h4 style="font-size: 16px; font-weight: bold;">البريد الرئيسي</h4>
+                            <a href="mailto:studytogetherteam2008@gmail.com" style="word-break: break-all; font-size: 13px; color: #2563eb;">studytogetherteam2008@gmail.com</a>
+                        </div>
+                        <div class="email-card">
+                            <div class="email-icon"><i class="fa-solid fa-headset"></i></div>
+                            <h4 style="font-size: 16px; font-weight: bold;">بريد الدعم الفني</h4>
+                            <a href="mailto:ts.studytogether@gmail.com" style="word-break: break-all; font-size: 13px; color: #2563eb;">ts.studytogether@gmail.com</a>
+                        </div>
+                        <div class="email-card">
+                            <div class="email-icon"><i class="fa-solid fa-phone"></i></div>
+                            <h4 style="font-size: 16px; font-weight: bold;">رقم التواصل</h4>
+                            <p style="color: #2563eb; font-weight: bold; margin: 0; font-size: 18px;">0780826674</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="dev-header">
+            <h2>تواصل مع <span>المطورين مباشرة</span></h2>
+        </div>
+        <div class="row g-4 justify-content-center text-center">
+            <div class="col-md-3">
+                <div class="dev-card">
+                    <img src="qasim.jpg.jpeg" class="dev-img">
+                    <h4 class="fw-bold">قاسم خالد ابو الخيل</h4>
+                    <span style="color:#3b82f6; font-size:14px; font-weight:bold;">مطور واجهات المشروع</span><br>
+                    <a href="mailto:qsaim2632008@gmail.com" style="font-size:12px; color:#666; text-decoration:none;">qsaim2632008@gmail.com</a>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="dev-card">
+                    <img src="mohammad.jpg.jpeg" class="dev-img">
+                    <h4 class="fw-bold">محمد عرفات ابو صعلوك</h4>
+                    <span style="color:#3b82f6; font-size:14px; font-weight:bold;">تطوير وتنظيم المشروع</span><br>
+                    <a href="mailto:mmmmohamad019@gmail.com" style="font-size:12px; color:#666; text-decoration:none;">mmmmohamad019@gmail.com</a>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="dev-card">
+                    <img src="rayan.jpg.jpeg" class="dev-img">
+                    <h4 class="fw-bold">ريان بن عبد الواحد</h4>
+                    <span style="color:#3b82f6; font-size:14px; font-weight:bold;">تجربة واجهات المستخدم</span><br>
+                    <a href="mailto:Rayanalhjoj@gmail.com" style="font-size:12px; color:#666; text-decoration:none;">Rayanalhjoj@gmail.com</a>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="dev-card">
+                    <img src="ameer.jpg.jpeg" class="dev-img">
+                    <h4 class="fw-bold">امير محمد ابو صعلوك</h4>
+                    <span style="color:#3b82f6; font-size:14px; font-weight:bold;">دعم وتطوير الفكرة</span><br>
+                    <a href="mailto:amirmohamad2008abo@gmail.com" style="font-size:12px; color:#666; text-decoration:none;">amirmohamad2008abo@gmail.com</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <div class="footer-links">
+            <a href="index.html">الرئيسية</a>
+            <a href="about.html">عن المنصة</a>
+            <a href="features.html">المميزات</a>
+            <a href="team.html">من نحن</a>
+             <a href="../homework.html">الواجبات</a>
+          <a href="../digital-library.html">المكتبة الرقمية</a>
+            
+            <a href="contact.html">تواصل معنا</a>
+        </div>
+        <p>جميع الحقوق محفوظة © 2026 StudyTogether</p>
+    </div>
+</footer>
+
+<!-- استدعاء المكتبات -->
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script type="module" src="firebase-config.js"></script>
+<script src="app.js"></script>
+
+<!-- الكود المعدل للإرسال -->
+<script>
+  (function() {
+      // تم تثبيت المفتاح العام بناءً على الكود الخاص بك
+      emailjs.init("VGXHg-H4xXTxfwyy0"); 
+  })();
+
+  document.getElementById('contact-form').addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      const btn = this.querySelector('button');
+      const originalText = btn.innerHTML;
+      
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> جاري الإرسال...';
+      btn.disabled = true;
+
+      // إرسال النموذج باستخدام معرفاتك الصحيحة
+      emailjs.sendForm('service_fedembe', 'template_o8ldrcx', this)
+          .then(() => {
+              alert( 'تم الإرسال بنجاح ');
+              this.reset(); 
+              btn.innerHTML = originalText;
+              btn.disabled = false;
+          }, (error) => {
+              alert('حدث خطأ أثناء الإرسال ');
+              console.error('EmailJS Error:', error);
+              btn.innerHTML = originalText;
+              btn.disabled = false;
+          });
+  });
+</script>
+
+</body>
+</html>
